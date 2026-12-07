@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Lone Star Steakhouse — Menu</title>
+  <meta name="description" content="The Lone Star Steakhouse in Dhanmondi, Dhaka and Nasirabad, Chittagong. Steaks, ribs, platters and more. View the menu and call to reserve.">
+  <meta name="theme-color" content="#0b0a09">
+  <meta property="og:title" content="The Lone Star Steakhouse — Menu">
+  <meta property="og:description" content="Steaks, ribs and platters in Dhaka and Chittagong.">
+  <meta property="og:image" content="img/hero.webp">
+  <link rel="icon" href="img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 1. LOCATION PICKER (first thing visitors see) -->
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate__bg"></div>
+    <div class="gate__inner">
+      <img class="gate__logo" src="img/logo.jpg" alt="The Lone Star" width="140" height="140">
+      <p class="eyebrow">Steakhouse</p>
+      <h1 class="gate__title" id="gate-title">Pick your Lone Star</h1>
+      <div class="gate__choices">
+        <button class="loc-card" data-loc="dhaka">
+          <span class="loc-card__city">Dhaka</span>
+          <span class="loc-card__name">Dhanmondi</span>
+          <span class="loc-card__meta">Every day · 12 PM – 2 AM</span>
+          <span class="loc-card__cta">See menu →</span>
+        </button>
+        <button class="loc-card" data-loc="ctg">
+          <span class="loc-card__city">Chittagong</span>
+          <span class="loc-card__name">Nasirabad</span>
+          <span class="loc-card__meta">Every day · 11 AM – 2 AM</span>
+          <span class="loc-card__cta">See menu →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. HEADER -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top" aria-label="The Lone Star, home">
+      <img src="img/logo.jpg" alt="" width="44" height="44"><span>The Lone Star</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#story">Our Story</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="loc-pill" id="loc-pill" aria-label="Change location"><span data-bind="name"></span> ▾</button>
+      <a class="btn btn--sm" data-bind-href="tel">Reserve</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 3. HERO -->
+    <section class="hero">
+      <img class="hero__img" src="img/hero2.webp" alt="Tomahawk steak on a wooden board with sides and sauces">
+      <div class="hero__shade"></div>
+      <div class="hero__content">
+        <p class="eyebrow"><span data-bind="name"></span>, <span data-bind="city"></span></p>
+        <h1 class="hero__title">The Lone Star</h1>
+        <p class="hero__sub">Steakhouse</p>
+        <p class="hero__hours" data-bind="hours"></p>
+        <div class="hero__ctas">
+          <a class="btn" href="#menu">View Menu</a>
+          <a class="btn btn--ghost" data-bind-href="tel">Call to Reserve</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MENU -->
+    <section class="menu" id="menu">
+      <div class="menu__head">
+        <p class="eyebrow">Menu · <span data-bind="city"></span></p>
+        <h2 class="display">Menu</h2>
+      </div>
+      <div class="tabs" id="tabs" role="navigation" aria-label="Menu categories"></div>
+      <div id="menu-body"></div>
+      <p class="vat">*5% VAT applies. No additional service charge — we consider it our duty.</p>
+    </section>
+
+    <!-- 5. SIDES, SAUCES, DONENESS -->
+    <section class="extras" id="sides">
+      <div class="panel">
+        <h3 class="sign">House Sides</h3>
+        <ol class="twocol" id="sides-list"></ol>
+      </div>
+      <div class="panel">
+        <h3 class="sign">House Sauces</h3>
+        <ol class="twocol" id="sauces-list"></ol>
+      </div>
+    </section>
+
+    <template id="doneness-tpl">
+      <div class="panel panel--wide steak-guide">
+        <h3 class="sign">How do you like your steak?</h3>
+        <div class="doneness">
+          <div><b>Rare</b><span>Lightly seared on both sides to lock in the juices; about 70% red inside.</span></div>
+          <div><b>Medium Rare</b><span>The favourite: about 50% red, juicy and tender.</span></div>
+          <div><b>Medium</b><span>Light pink in the middle, about 25% red; a little firmer.</span></div>
+          <div><b>Medium Well</b><span>Cooked through with just a hint of pink.</span></div>
+          <div><b>Well Done</b><span>No red at all; firmer and less juicy.</span></div>
+        </div>
+      </div>
+    </template>
+
+    <!-- 6. STORY -->
+    <section class="story" id="story">
+      <div class="story__text">
+        <p class="eyebrow">Story of</p>
+        <h2 class="display">The Lone Star</h2>
+        <p>Our name comes from Texas, the “Lone Star State”, a name it took after winning independence from Mexico in 1836.</p>
+        <p>The Lone Star Steakhouse is here to serve an experience that talks in flavour, taste and, most of all, a good time. We believe every good moment is a thousandfold better with a hearty meal shared with loved ones (or maybe just for you).</p>
+        <p>A treat to savour, a memory to cherish, and taste buds left utterly satisfied. That’s the Lone Star promise.</p>
+      </div>
+      <div class="story__img"><img src="img/dishes/sirloin-1200.webp" alt="Sliced sirloin steak with sides" loading="lazy"></div>
+    </section>
+
+    <!-- 7. VISIT -->
+    <section class="visit" id="visit">
+      <p class="eyebrow">Come find us</p>
+      <h2 class="display">Locations</h2>
+      <div class="visit__grid" id="visit-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="img/logo.jpg" alt="The Lone Star" width="64" height="64">
+    <p>© <span id="year"></span> The Lone Star Steakhouse · Dhaka · Chittagong</p>
+  </footer>
+
+  <!-- Mobile sticky call bar -->
+  <a class="callbar" data-bind-href="tel">📞 Call <span data-bind="name"></span> to reserve</a>
+
+  <!-- Photo viewer -->
+  <dialog class="viewer" id="viewer">
+    <button class="viewer__close" aria-label="Close">×</button>
+    <img id="viewer-img" alt="">
+    <div class="viewer__cap"><h4 id="viewer-title"></h4><p id="viewer-desc"></p><span id="viewer-price"></span></div>
+  </dialog>
+
+  <script src="js/menu-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
