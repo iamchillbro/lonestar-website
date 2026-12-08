@@ -21,7 +21,7 @@
     $("#menu-body").innerHTML = cats.map(c => `
       <section class="cat${c.only ? " cat--special" : ""}" id="cat-${c.id}">
         <div class="cat__head">
-          <h3 class="cat__title">${esc(c.title)}</h3>
+          <h3 class="cat__title"${c.only ? ` data-badge="${c.only === "ctg" ? "CTG" : "Dhaka"} only"` : ""}>${esc(c.title)}</h3>
           ${c.note ? `<p class="cat__note">${esc(c.note)}${c.withSides ? ' <a href="#sides">See sides &amp; sauces</a>' : ""}</p>` : ""}
         </div>
         ${c.id === "steak" ? guide : ""}
